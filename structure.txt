@@ -1,116 +1,116 @@
-comp-arch-explorer/                 # Корень проекта
+comp-arch-explorer/                 # Project root
 │
-├── core/                           # Симуляционное ядро на Python → WASM
-│   ├── pyproject.toml              # Конфигурация сборки (setuptools + Cython)
-│   ├── setup.py                    # (опционально) fallback-сборка
+├── core/                           # Simulation core in Python → WASM
+│   ├── pyproject.toml              # Build configuration (setuptools + Cython)
+│   ├── setup.py                    # (optional) fallback build
 │   ├── README.md
 │   │
 │   ├── src/
-│   │   └── simcore/                # Основной пакет
+│   │   └── simcore/                # Main package
 │   │       ├── __init__.py
-│   │       ├── _types.pxd          # Cython-определения общих типов (C int, structs)
-│   │       ├── cpu.pyx             # Модель CPU (конвейер, регистры, декодер)
-│   │       ├── gpu.pyx             # Модель GPU (варпы, текстурные блоки, планировщик)
-│   │       ├── memory.pyx          # DRAM-контроллер, банки, тайминги
-│   │       ├── cache.pyx           # Кэш-память L1/L2/L3, протоколы когерентности
-│   │       ├── storage.pyx         # SSD/HDD (страницы, износ, сборка мусора)
-│   │       ├── bus.pyx             # Шины PCIe, DMI, памяти (пропускная способность, арбитраж)
-│   │       ├── peripherals.pyx     # Клавиатура, мышь, прерывания
-│   │       ├── simulator.pyx       # Основной цикл симуляции, очередь событий, soC
-│   │       ├── tracer.py           # Чистый Python: запись трассы, сериализация состояний
-│   │       ├── scenarios.py        # Готовые сценарии (сложение матриц, pointer chase и т.д.)
-│   │       └── utils.pyx           # Вспомогательные функции (логирование, конвертация)
+│   │       ├── _types.pxd          # Cython definitions of common types (C int, structs)
+│   │       ├── cpu.pyx             # CPU model (pipeline, registers, decoder)
+│   │       ├── gpu.pyx             # GPU model (warps, texture units, scheduler)
+│   │       ├── memory.pyx          # DRAM controller, banks, timings
+│   │       ├── cache.pyx           # L1/L2/L3 cache, coherence protocols
+│   │       ├── storage.pyx         # SSD/HDD (pages, wear leveling, garbage collection)
+│   │       ├── bus.pyx             # PCIe, DMI, memory buses (bandwidth, arbitration)
+│   │       ├── peripherals.pyx     # Keyboard, mouse, interrupts
+│   │       ├── simulator.pyx       # Main simulation loop, event queue, SoC
+│   │       ├── tracer.py           # Pure Python: trace recording, state serialization
+│   │       ├── scenarios.py        # Ready-to-use scenarios (matrix multiplication, pointer chase, etc.)
+│   │       └── utils.pyx           # Helper functions (logging, conversion)
 │   │
-│   ├── tests/                      # Модульные тесты (pytest)
+│   ├── tests/                      # Unit tests (pytest)
 │   │   ├── test_cpu.py
 │   │   ├── test_gpu.py
 │   │   ├── test_memory.py
 │   │   └── test_integration.py
 │   │
-│   ├── scripts/                    # Сценарии сборки и вспомогательные утилиты
-│   │   ├── build_wasm.sh           # Компиляция Cython → C → WASM (через emscripten)
-│   │   ├── build_native.sh         # Компиляция в нативную библиотеку (.so/.dll)
-│   │   └── serve_wasm.py           # Локальный сервер для отладки WASM-модуля
+│   ├── scripts/                    # Build scripts and helper utilities
+│   │   ├── build_wasm.sh           # Compile Cython → C → WASM (via emscripten)
+│   │   ├── build_native.sh         # Compile to native library (.so/.dll)
+│   │   └── serve_wasm.py           # Local server for debugging the WASM module
 │   │
-│   └── benchmarks/                 # Бенчмарки для проверки производительности ядра
+│   └── benchmarks/                 # Benchmarks to verify core performance
 │       └── memory_latency.py
 │
-├── client-web/                     # Веб-приложение (React + Three.js)
+├── client-web/                     # Web application (React + Three.js)
 │   ├── package.json
 │   ├── tsconfig.json
-│   ├── vite.config.ts              # Настройка Vite (плагин для WASM, алиасы)
+│   ├── vite.config.ts              # Vite configuration (WASM plugin, aliases)
 │   ├── tailwind.config.js
 │   ├── index.html
 │   │
-│   ├── public/                     # Статические ресурсы, включая скомпилированное ядро
-│   │   ├── wasm/                   # Копия результата сборки core (simcore.wasm, simcore.js)
-│   │   └── models/                 # glTF-модели (CPU, GPU, RAM и т.д.)
+│   ├── public/                     # Static assets, including the compiled core
+│   │   ├── wasm/                   # Copy of core build output (simcore.wasm, simcore.js)
+│   │   └── models/                 # glTF models (CPU, GPU, RAM, etc.)
 │   │
 │   └── src/
-│       ├── main.tsx                # Точка входа
-│       ├── App.tsx                 # Корневой компонент (маршрутизация, глобальное состояние)
+│       ├── main.tsx                # Entry point
+│       ├── App.tsx                 # Root component (routing, global state)
 │       ├── vite-env.d.ts
 │       │
-│       ├── components/             # UI-компоненты (React)
-│       │   ├── ui/                 # Базовые элементы: Button, Slider, Panel, Tooltip
-│       │   ├── panels/             # Панели регистров, кэша, графиков производительности
+│       ├── components/             # UI components (React)
+│       │   ├── ui/                 # Basic elements: Button, Slider, Panel, Tooltip
+│       │   ├── panels/             # Register panels, cache viewer, performance graphs
 │       │   │   ├── RegisterPanel.tsx
 │       │   │   ├── CacheViewer.tsx
 │       │   │   └── PerformanceGraph.tsx
-│       │   ├── controls/           # Элементы управления симуляцией
-│       │   │   ├── TimeControls.tsx    # Play, Pause, Step, ползунок скорости
+│       │   ├── controls/           # Simulation controls
+│       │   │   ├── TimeControls.tsx    # Play, Pause, Step, speed slider
 │       │   │   └── ScenarioSelector.tsx
-│       │   └── layout/             # Общий макет: хедер, сайдбар, основной экран
+│       │   └── layout/             # General layout: header, sidebar, main view
 │       │       └── MainLayout.tsx
 │       │
-│       ├── three/                  # Всё, что связано с Three.js и 3D-сценой
-│       │   ├── SceneSetup.tsx      # Холст, камеры, базовое освещение
-│       │   ├── ComputerModel.tsx   # Главный компонент: собирает 3D-сцену компьютера
-│       │   ├── CPUModel.tsx        # Визуализация процессора (анимированные блоки, конвейер)
+│       ├── three/                  # Everything related to Three.js and the 3D scene
+│       │   ├── SceneSetup.tsx      # Canvas, cameras, basic lighting
+│       │   ├── ComputerModel.tsx   # Main component: assembles the 3D computer scene
+│       │   ├── CPUModel.tsx        # CPU visualization (animated blocks, pipeline)
 │       │   ├── GPUModel.tsx
 │       │   ├── MemoryModel.tsx
-│       │   ├── BusLines.tsx        # Шины с анимированными потоками частиц
-│       │   ├── DataFlowParticles.tsx # Система частиц для пакетов данных
-│       │   └── effects/            # Шейдеры и пост-обработка
+│       │   ├── BusLines.tsx        # Buses with animated particle streams
+│       │   ├── DataFlowParticles.tsx # Particle system for data packets
+│       │   └── effects/            # Shaders and post-processing
 │       │       └── glowShader.ts
 │       │
-│       ├── simulation/             # Мост между React и WASM-ядром
-│       │   ├── wasmLoader.ts       # Загрузка и инициализация WASM-модуля
-│       │   ├── simulationBridge.ts # Класс-обёртка: runTick(), getState(), reset()
-│       │   └── useSimulation.ts    # React-хук для удобной работы с симуляцией
+│       ├── simulation/             # Bridge between React and the WASM core
+│       │   ├── wasmLoader.ts       # Load and initialize the WASM module
+│       │   ├── simulationBridge.ts # Wrapper class: runTick(), getState(), reset()
+│       │   └── useSimulation.ts    # React hook for convenient simulation interaction
 │       │
-│       ├── store/                  # Управление состоянием (Zustand или Redux Toolkit)
-│       │   └── simulationStore.ts  # Состояние симуляции, активный сценарий, настройки
+│       ├── store/                  # State management (Zustand or Redux Toolkit)
+│       │   └── simulationStore.ts  # Simulation state, active scenario, settings
 │       │
-│       └── education/              # Образовательный контент
-│           ├── lessons/            # JSON/YAML описания уроков
-│           │   ├── lesson1.json    # «Почему SSD быстрее HDD»
+│       └── education/              # Educational content
+│           ├── lessons/            # JSON/YAML lesson descriptions
+│           │   ├── lesson1.json    # "Why SSD is faster than HDD"
 │           │   └── lesson2.json
-│           └── LessonRenderer.tsx  # Компонент, воспроизводящий урок (шаги, викторины)
+│           └── LessonRenderer.tsx  # Component that replays a lesson (steps, quizzes)
 │
-├── client-unity/                   # Опционально: Unity-проект для максимальной графики
+├── client-unity/                   # Optional: Unity project for maximum graphics quality
 │   ├── Assets/
 │   │   ├── Scripts/
-│   │   │   └── SimCoreBridge.cs    # Вызов нативной Cython-библиотеки через [DllImport]
-│   │   └── ...                     # 3D-ассеты, анимации, материалы
+│   │   │   └── SimCoreBridge.cs    # Call the native Cython library via [DllImport]
+│   │   └── ...                     # 3D assets, animations, materials
 │   └── ProjectSettings/
 │
-├── assets/                         # Общие исходники для 3D-художников
-│   ├── blender/                    # Файлы .blend (модели CPU, GPU, материнской платы)
+├── assets/                         # Shared source files for 3D artists
+│   ├── blender/                    # .blend files (CPU, GPU, motherboard models)
 │   │   ├── cpu.blend
 │   │   ├── gpu.blend
 │   │   └── motherboard.blend
-│   └── exported/                   # Экспортированные glTF/glb модели
+│   └── exported/                   # Exported glTF/glb models
 │       ├── cpu.glb
 │       ├── gpu.glb
 │       └── motherboard.glb
 │
-├── docs/                           # Документация проекта
-│   ├── architecture.md             # Архитектурное описание
-│   ├── building.md                 # Инструкция по сборке
-│   └── scenarios.md                # Описание учебных сценариев
+├── docs/                           # Project documentation
+│   ├── architecture.md             # Architectural description
+│   ├── building.md                 # Build instructions
+│   └── scenarios.md                # Description of educational scenarios
 │
 ├── .gitignore
-├── .gitattributes                  # Настройка Git LFS для .blend, .glb
+├── .gitattributes                  # Git LFS configuration for .blend, .glb
 ├── README.md
-└── Makefile                        # Высокоуровневые команды: build-core, build-web, test, dev
+└── Makefile                        # High-level commands: build-core, build-web, test, dev
