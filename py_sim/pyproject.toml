@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cpu-atlas-sim"
+version = "0.1.0"
+description = "Python simulation engine for the CPU Atlas interactive 3D hardware atlas"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
